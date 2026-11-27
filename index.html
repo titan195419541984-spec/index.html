@@ -303,7 +303,7 @@
         <!-- Direct Self-Serve Paywall Gate -->
         <div class="paywall-box">
             <p>Ready to dispatch? Unlock full access to text/email this clean PDF and connect your direct payment link to get paid instantly.</p>
-            <button class="btn-unlock" onclick="alert('Redirecting to secure micro-checkout...')">Unlock Digital Copy — $1</button>
+            <button class="btn-unlock" onclick="window.location.href='https://cash.app'">Unlock Digital Copy — $1</button>
         </div>
     </div>
 </div>
@@ -345,3 +345,36 @@
             
             // Set current date
             const today = new Date();
+            currentDate.textContent = today.toLocaleDateString();
+
+            // Mock line items
+            const items = [
+                { description: 'Labor & Installation', detail: 'Estimated 4 hours', cost: 240.00 },
+                { description: 'Materials & Parts', detail: 'Standard grade components', cost: 125.00 },
+                { description: 'Service Fee', detail: 'Local service allocation', cost: 35.00 }
+            ];
+
+            let total = 0;
+            invoiceRows.innerHTML = '';
+
+            items.forEach(item => {
+                total += item.cost;
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>
+                        ${item.description}
+                        <div class="item-desc">${item.detail}</div>
+                    </td>
+                    <td class="num">$${item.cost.toFixed(2)}</td>
+                `;
+                invoiceRows.appendChild(row);
+            });
+
+            invoiceTotal.textContent = `$${total.toFixed(2)}`;
+            resultInvoice.style.display = 'block';
+        }, 1500);
+    });
+</script>
+
+</body>
+</html>
