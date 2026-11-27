@@ -303,7 +303,7 @@
         <!-- Direct Self-Serve Paywall Gate -->
         <div class="paywall-box">
             <p>Ready to dispatch? Unlock full access to text/email this clean PDF and connect your direct payment link to get paid instantly.</p>
-            <button class="btn-unlock" onclick="window.location.href='intent://cash.app/$KatiePowell60#Intent;scheme=https;package=com.squareup.cash;end'">Unlock Digital Copy — $1</button>
+            <button class="btn-unlock" type="button" onclick="window.location.href='https://cash.app/$KatiePowell60?amount=1.00'">Continue to Cash App — $1</button>
         </div>
     </div>
 </div>
@@ -342,7 +342,7 @@
         setTimeout(() => {
             loadingState.style.display = 'none';
             generateBtn.style.display = 'block';
-            
+
             // Set current date
             const today = new Date();
             currentDate.textContent = today.toLocaleDateString();
